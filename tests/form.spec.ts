@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { FormPage } from './pages/FormPage';
+import { FormPage } from './pages/formsPage';
 
 test.describe('Form test', () => {
   test('should fill form and submit', async ({ page }) => {
