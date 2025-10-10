@@ -1,15 +1,20 @@
-import { test as base, expect, Page } from '@playwright/test';
-import { TodoPage } from '../tests/pages/TodoPage';
+import { test as base, expect, Page } from "@playwright/test";
+import { LoginPage } from "../tests/pages/loginPage";
+import { FormPage } from "../tests/pages/formsPage";
 
 type Fixtures = {
-  todoPage: TodoPage;
+  loginPage: LoginPage;
+  formPage: FormPage;
 };
 
 export const test = base.extend<Fixtures>({
-  todoPage: async ({ page }, use) => {
-    const todoPage = new TodoPage(page);
-    await todoPage.goto('/');
-    await use(todoPage);
+  loginPage: async ({ page }, use) => {
+    const loginPage = new LoginPage(page);
+    await use(loginPage);
+  },
+  formPage: async ({ page }, use) => {
+    const formPage = new FormPage(page);
+    await use(formPage);
   },
 });
 
