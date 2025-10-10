@@ -1,9 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from '@playwright/test';
+import { FormPage } from './pages/FormPage';
 
-test.describe("Form", () => {
-  test("Weryfikacja błędów walidacji formularza", async ({ page }) => {
-    await page.goto("https://demoqa.com/automation-practice-form");
-    await page.getByRole("button", { name: "Submit" }).click();
-    await expect(page.locator("#firstName")).toHaveCSS("border-color", "rgb(220, 53, 69)");
+test.describe('Form test', () => {
+  test('should fill form and submit', async ({ page }) => {
+    const formPage = new FormPage(page);
+    await formPage.goto();
+    await formPage.fillForm();
+    await expect(page.locator('#example-modal-sizes-title-lg')).toBeVisible();
   });
 });
