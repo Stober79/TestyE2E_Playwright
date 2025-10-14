@@ -5,6 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: [['html', { open: 'never' }]],
+  timeout: 60000,
   use: {
     baseURL: 'https://practicetestautomation.com',
     screenshot: 'only-on-failure',
